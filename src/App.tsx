@@ -1,6 +1,7 @@
 import { AnimatePresence, animate, motion, useInView, useReducedMotion, useScroll, useSpring } from 'framer-motion'
 import {
   ArrowUpRight,
+  Download,
   Briefcase,
   Compass,
   Film,
@@ -23,11 +24,16 @@ import {
   X,
   type LucideIcon,
 } from 'lucide-react'
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Background from './components/Background'
+import Ecosystem from './components/Ecosystem'
+import { CursorGlow, Intro, MaskWords, Tilt } from './components/Effects'
+import Journey, { Statement } from './components/Journey'
+import { Reveal, SectionHeading, ease, introDelay as D } from './components/ui'
 import {
   associations,
   categories,
+  cvFile,
   education,
   experience,
   organizations,
@@ -56,37 +62,12 @@ const iconMap: Record<string, LucideIcon> = {
 const nav = [
   { href: '#tentang', label: 'Tentang' },
   { href: '#pengalaman', label: 'Pengalaman' },
-  { href: '#organisasi', label: 'Organisasi' },
-  { href: '#keahlian', label: 'Keahlian' },
+  { href: '#ekosistem', label: 'Ekosistem' },
+  { href: '#perjalanan', label: 'Perjalanan' },
   { href: '#kontak', label: 'Kontak' },
 ]
 
-const ease = [0.22, 1, 0.36, 1] as const
 const waLink = `https://wa.me/${profile.whatsapp}?text=${encodeURIComponent('Halo Pak Rafie, saya ingin berdiskusi terkait kerja sama.')}`
-
-function Reveal({ children, delay = 0, className }: { children: ReactNode; delay?: number; className?: string }) {
-  return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.6, delay, ease }}
-    >
-      {children}
-    </motion.div>
-  )
-}
-
-function SectionHeading({ eyebrow, title, text }: { eyebrow: string; title: string; text?: string }) {
-  return (
-    <Reveal className="mb-12 max-w-2xl">
-      <p className="eyebrow">{eyebrow}</p>
-      <h2 className="section-title mt-3">{title}</h2>
-      {text && <p className="mt-4 leading-relaxed text-muted">{text}</p>}
-    </Reveal>
-  )
-}
 
 function CountUp({ value }: { value: string }) {
   const ref = useRef<HTMLSpanElement>(null)
@@ -209,21 +190,19 @@ function Hero() {
     <section id="beranda" className="relative pt-28 pb-16 sm:pt-36 sm:pb-24">
       <div className="container-x grid items-center gap-14 lg:grid-cols-[1.15fr_0.85fr]">
         <div>
-          <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease }} className="eyebrow">
+          <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: D, ease }} className="eyebrow">
             {profile.tagline}
           </motion.p>
-          <motion.h1
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.1, ease }}
-            className="mt-5 font-display text-5xl leading-[1.05] font-semibold sm:text-6xl lg:text-7xl"
-          >
-            M. <span className="text-gold-grad">Rafie Izas</span>
-          </motion.h1>
+          <h1 className="mt-5 font-display text-5xl leading-[1.05] font-semibold sm:text-6xl lg:text-7xl" aria-label="M. Rafie Izas">
+            <MaskWords
+              delay={D + 0.1}
+              words={[{ text: 'M.' }, { text: 'Rafie', className: 'text-gold-grad' }, { text: 'Izas', className: 'text-gold-grad' }]}
+            />
+          </h1>
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.25 }}
+            transition={{ duration: 0.6, delay: D + 0.45 }}
             className="mt-5 text-lg text-ink sm:text-xl"
           >
             <RotatingWords words={profile.roles} />
@@ -231,7 +210,7 @@ function Hero() {
           <motion.p
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.35, ease }}
+            transition={{ duration: 0.6, delay: D + 0.55, ease }}
             className="mt-5 max-w-xl leading-relaxed text-muted"
           >
             Memimpin dan mengembangkan perusahaan di bidang logistik, material, agro, hingga peternakan. Saat ini menjabat Chief Business
@@ -240,14 +219,14 @@ function Hero() {
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.45, ease }}
+            transition={{ duration: 0.6, delay: D + 0.65, ease }}
             className="mt-8 flex flex-wrap gap-3"
           >
             <a href={waLink} target="_blank" rel="noreferrer" className="btn-gold">
               <MessageCircle size={18} /> Diskusi Kerja Sama
             </a>
-            <a href="#pengalaman" className="btn-ghost">
-              Lihat Pengalaman <ArrowUpRight size={16} />
+            <a href={cvFile} download className="btn-ghost">
+              <Download size={16} /> Unduh CV
             </a>
           </motion.div>
           <p className="mt-8 flex items-center gap-2 text-sm text-muted">
@@ -258,7 +237,7 @@ function Hero() {
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.2, ease }}
+          transition={{ duration: 0.9, delay: D + 0.2, ease }}
           className="relative mx-auto w-full max-w-sm"
         >
           <div aria-hidden className="spin-slow absolute top-1/2 left-1/2 -z-10 h-[120%] w-[120%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-gold/25" />
@@ -266,7 +245,7 @@ function Hero() {
             <span className="absolute top-0 left-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold shadow-[0_0_18px_#d4ae64]" />
             <span className="absolute bottom-0 left-1/2 h-2 w-2 -translate-x-1/2 translate-y-1/2 rounded-full bg-maroon" />
           </div>
-          <div className="overflow-hidden rounded-[2rem] border border-gold/30 p-2 shadow-[0_40px_80px_-30px_rgb(0_0_0/0.9)]">
+          <Tilt className="relative overflow-hidden rounded-[2rem] border border-gold/30 p-2 shadow-[0_40px_80px_-30px_rgb(0_0_0/0.9)]">
             <img
               src={profile.photo}
               alt="Foto M. Rafie Izas"
@@ -275,6 +254,10 @@ function Hero() {
               className="aspect-[4/5] w-full rounded-[1.6rem] object-cover object-[50%_45%]"
               fetchPriority="high"
             />
+          </Tilt>
+          <div className="bob card absolute -top-5 -right-3 px-4 py-3 sm:-right-8" style={{ animationDelay: '-3s' }}>
+            <p className="font-display text-2xl font-semibold text-gold">3×</p>
+            <p className="text-xs text-muted">Direktur Utama</p>
           </div>
           <div className="bob card absolute -bottom-6 -left-4 flex items-center gap-3 px-4 py-3 sm:-left-10">
             <span className="pulse-dot h-2.5 w-2.5 rounded-full bg-gold" />
@@ -530,6 +513,7 @@ function Contact() {
     { icon: MessageCircle, label: 'WhatsApp', value: profile.phone, href: waLink },
     { icon: Mail, label: 'Email', value: profile.email, href: `mailto:${profile.email}` },
     { icon: Phone, label: 'Telepon', value: profile.phone, href: `tel:+${profile.whatsapp}` },
+    { icon: Download, label: 'Curriculum Vitae', value: 'Unduh CV (PDF)', href: cvFile },
   ]
   return (
     <section id="kontak" className="py-24">
@@ -553,6 +537,7 @@ function Contact() {
                   key={c.label}
                   href={c.href}
                   target={c.href.startsWith('http') ? '_blank' : undefined}
+                  download={c.href === cvFile ? true : undefined}
                   rel="noreferrer"
                   className="group flex items-center gap-4 rounded-xl border border-line bg-night/40 p-4 transition hover:border-gold"
                 >
@@ -580,13 +565,18 @@ export default function App() {
       <a href="#tentang" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:rounded-full focus:bg-gold focus:px-4 focus:py-2 focus:text-night">
         Lewati ke konten
       </a>
+      <Intro />
       <ScrollProgress />
+      <CursorGlow />
       <Background />
       <Header />
       <main>
         <Hero />
         <CompanyMarquee />
+        <Statement />
         <About />
+        <Ecosystem />
+        <Journey />
         <Experience />
         <Organizations />
         <Skills />

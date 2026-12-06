@@ -328,3 +328,67 @@ export const stats = [
   { value: String(experience.filter((j) => j.role && topRoles.test(j.role)).length), label: 'Posisi pimpinan puncak' },
   { value: String(organizations.length), label: 'Organisasi kemahasiswaan & masyarakat' },
 ]
+
+export const cvFile = '/cv/CV-M-Rafie-Izas.pdf'
+
+export const statement =
+  'Tertarik pada pengembangan industri dan organisasi, dengan rekam jejak yang terbukti di bisnis keluarga. Bertumbuh, lalu berdampak bersama.'
+
+// Tonggak karier per tahun, disusun dari tanggal mulai di CV.
+export const milestones: { year: string; title: string; items: string[] }[] = [
+  {
+    year: '2016',
+    title: 'Langkah pertama',
+    items: [
+      'Mendirikan Taman Baca Masyarakat Bandae di Bone',
+      'Co-Assistant Producer & Investor Relation di Timur Pictures',
+      'Marketing Consultant di Bonewaru Tour & Travel',
+    ],
+  },
+  {
+    year: '2017',
+    title: 'Memimpin perusahaan pertama',
+    items: ['Managing Director PT. Teman Beternak Group', 'Internal Auditor CV. Development Environment Consultant'],
+  },
+  {
+    year: '2018',
+    title: 'Kuliah sambil bekerja',
+    items: ['Memulai studi di Fakultas Psikologi Universitas Bosowa', 'Front Desk Officer PT. Insan Berkah Group', 'Staf Hubungan Masyarakat Yayasan Islam Al-Nas'],
+  },
+  {
+    year: '2019',
+    title: 'Membangun yayasan & bisnis',
+    items: [
+      'Chairman & Trustee Izas Initiative Foundation',
+      'Direktur Pengembangan Bisnis CV. Madeceng Farm',
+      'General Affairs PT. Insan Berkah Group',
+      'Bergabung dengan CV. Bojo Apala Walie',
+    ],
+  },
+  {
+    year: '2020',
+    title: 'Memimpin di organisasi pengusaha muda',
+    items: ['Ketua Bidang Ekonomi, UMKM & Ekonomi Kreatif, Pengembangan IT HIPMI PT Universitas Bosowa'],
+  },
+  {
+    year: '2022',
+    title: 'Masuk jajaran direksi & komisaris',
+    items: [
+      'Komisaris Utama PT. Kajao International Corporation',
+      'Direktur PT. Multi Sempurna Indonesia',
+      'Managing Partner PT. Indomining Perkasa Indonesia',
+      'Business Development & Legal CV. Satu Pintu Management',
+      'Marketing CV. Teknika Kreasindo',
+    ],
+  },
+  {
+    year: '2023',
+    title: 'Direktur Utama tiga perusahaan',
+    items: ['PT. Kajao Trans Logistics', 'PT. Kajao Material Resources', 'PT. Gemah Ripah Agro'],
+  },
+  {
+    year: '2025',
+    title: 'Chief Business Development Officer',
+    items: ['PT. Talenta Potensia Berdaya: market mapping dan strategi B2B, B2C, serta non profit organization'],
+  },
+]
