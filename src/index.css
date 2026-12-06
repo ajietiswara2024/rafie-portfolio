@@ -1,0 +1,165 @@
+@import 'tailwindcss';
+
+/* Nuansa eksekutif / ruang direksi: navy malam + emas, dengan aksen marun dari tenun di foto profil */
+@theme {
+  --color-night: #070d1a;
+  --color-navy: #0c1629;
+  --color-navy-2: #111e36;
+  --color-card: #101b31;
+  --color-line: #22304d;
+  --color-ink: #eef1f7;
+  --color-muted: #9aa6bd;
+  --color-gold: #d4ae64;
+  --color-gold-soft: #ead3a0;
+  --color-gold-deep: #a8823c;
+  --color-maroon: #9b2342;
+
+  --font-sans: 'Manrope', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    color-scheme: dark;
+    overflow-x: clip;
+  }
+  button, [role='tab'] { cursor: pointer; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+  body {
+    @apply bg-night text-ink font-sans antialiased;
+    overflow-x: hidden;
+  }
+  section[id] { scroll-margin-top: 5rem; }
+  ::selection { background: var(--color-gold); color: var(--color-night); }
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  h1, h2, h3 { text-wrap: balance; }
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+  .eyebrow {
+    @apply inline-flex items-center gap-3 text-xs font-semibold tracking-[0.22em] text-gold uppercase;
+  }
+  .eyebrow::before {
+    content: '';
+    width: 1.75rem;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-gold));
+  }
+  .section-title { @apply font-display text-3xl leading-tight font-semibold sm:text-4xl; }
+  .btn-gold, .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition;
+  }
+  .btn-gold {
+    @apply text-night;
+    background: linear-gradient(120deg, var(--color-gold-soft), var(--color-gold) 45%, var(--color-gold-deep));
+    box-shadow: 0 10px 30px -12px rgb(212 174 100 / 0.6);
+  }
+  .btn-gold:hover { filter: brightness(1.08); }
+  .btn-ghost { @apply border border-line bg-navy-2/60 text-ink backdrop-blur hover:border-gold hover:text-gold; }
+  .card {
+    @apply rounded-2xl border border-line bg-card/70 backdrop-blur-sm;
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 20px 40px -24px rgb(0 0 0 / 0.7);
+  }
+}
+
+.text-gold-grad {
+  background: linear-gradient(100deg, var(--color-gold-soft), var(--color-gold) 40%, var(--color-gold-deep) 70%, var(--color-gold-soft));
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gold-sweep 8s ease-in-out infinite;
+}
+@keyframes gold-sweep {
+  0%, 100% { background-position: 0% 0; }
+  50% { background-position: 100% 0; }
+}
+
+/* ---------- Latar hidup: kisi ruang rapat, grafik pertumbuhan, jaringan perusahaan ---------- */
+.bg-grid {
+  background-image:
+    linear-gradient(rgb(212 174 100 / 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(212 174 100 / 0.06) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 20%, transparent 85%);
+}
+.bg-glow {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  animation: glow-drift 30s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes glow-drift {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(5vw, 4vh) scale(1.1); }
+  100% { transform: translate(-4vw, 7vh) scale(0.94); }
+}
+.growth-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 9s ease-in-out infinite;
+}
+@keyframes draw {
+  0% { stroke-dashoffset: 1; opacity: 0; }
+  10% { opacity: 1; }
+  60% { stroke-dashoffset: 0; opacity: 1; }
+  90% { stroke-dashoffset: 0; opacity: 0; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+.node-pulse { animation: node 4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes node {
+  0%, 100% { opacity: 0.25; transform: scale(0.8); }
+  50% { opacity: 0.9; transform: scale(1.25); }
+}
+.link-flow { stroke-dasharray: 4 10; animation: flow 6s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -140; } }
+.rise-bar { transform-box: fill-box; transform-origin: bottom; animation: bar 7s ease-in-out infinite; }
+@keyframes bar {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+.spark-up {
+  position: absolute;
+  bottom: -10px;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(to top, transparent, var(--color-gold));
+  animation: spark-up linear infinite;
+}
+@keyframes spark-up {
+  0% { transform: translateY(0); opacity: 0; }
+  15% { opacity: 0.7; }
+  100% { transform: translateY(-110vh); opacity: 0; }
+}
+
+/* ---------- Animasi konten ---------- */
+.spin-slow { animation: spin 50s linear infinite; }
+.spin-rev { animation: spin 34s linear infinite reverse; }
+.bob { animation: bob 6s ease-in-out infinite; }
+.marquee-track { animation: marquee 45s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.pulse-dot { animation: pulse-dot 2s ease-out infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes pulse-dot {
+  0% { box-shadow: 0 0 0 0 rgb(212 174 100 / 0.6); }
+  100% { box-shadow: 0 0 0 10px transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-glow, .growth-line, .node-pulse, .link-flow, .rise-bar, .spark-up, .spin-slow, .spin-rev,
+  .bob, .marquee-track, .pulse-dot, .text-gold-grad { animation: none; }
+  .growth-line { stroke-dashoffset: 0; opacity: 0.6; }
+  .spark-up { display: none; }
+}
